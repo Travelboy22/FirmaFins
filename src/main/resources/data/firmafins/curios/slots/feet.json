@@ -1,0 +1,7 @@
+{
+  "order": 190,
+  "icon": "firmafins:slot/empty_feet_slot",
+  "validators": [
+    "curios:tag"
+  ]
+}

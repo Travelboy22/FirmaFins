@@ -1,0 +1,77 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.149'
+}
+
+version = "${mod_version}+${minecraft_version}"
+group = 'dev.travelboy.firmafins'
+base.archivesName = mod_id
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+sourceSets {
+    // Dev-only GameTests (runGameTestServer); never part of the mod jar.
+    gametest {
+        compileClasspath += main.compileClasspath + main.output
+        runtimeClasspath += main.runtimeClasspath + main.output
+    }
+}
+
+repositories {
+    // TerraFirmaCraft, Patchouli, Curios and KubeJS come from Modrinth's maven
+    exclusiveContent {
+        forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
+dependencies {
+    // TerraFirmaCraft: required. Lumber, glue, knives and the field guide come from TFC.
+    implementation "maven.modrinth:terrafirmacraft:${tfc_version}"
+    // Patchouli: TFC needs it; our page is added to TFC's field guide.
+    implementation "maven.modrinth:patchouli:${patchouli_version}"
+    // Curios: optional. Compiled against, and in the dev client so the feet slot can be tested.
+    // Without -PnoCurios the dev runs include it; the mod never needs it at runtime.
+    compileOnly "maven.modrinth:curios:${curios_version}"
+    if (!project.hasProperty('noCurios')) {
+        runtimeOnly "maven.modrinth:curios:${curios_version}"
+    }
+
+    // Testing the KubeJS event in the dev client: gradlew runClient -PwithKubeJS
+    if (project.hasProperty('withKubeJS')) {
+        runtimeOnly "maven.modrinth:kubejs:${kubejs_version}"
+        runtimeOnly "maven.modrinth:rhino:${rhino_version}"
+    }
+}
+
+neoForge {
+    version = project.neo_version
+    addModdingDependenciesTo sourceSets.gametest
+
+    runs {
+        client { client() }
+        server { server(); programArgument '--nogui'; gameDirectory = project.file('run-server') }
+        gameTestServer {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gametest
+            gameDirectory = project.file('run-gametest')
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'firmafins'
+        }
+        configureEach { logLevel = org.slf4j.event.Level.INFO }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.gametest
+        }
+    }
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    def props = [mod_version: mod_version]
+    inputs.properties props
+    filesMatching('META-INF/neoforge.mods.toml') { expand props }
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }

@@ -1,0 +1,28 @@
+{
+  "name": "Wooden Flippers",
+  "category": "tfc:crafting",
+  "icon": "firmafins:oak_flippers",
+  "sortnum": 40,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "firmafins:oak_flippers",
+      "title": "Wooden Flippers",
+      "text": "Thin wooden blades strapped to the feet. Worn, they make you $(thing)swim much faster$() in lakes, rivers and the sea, and wade a little faster along the bottom. $(item)Sprint$() in the water to swim.$(br2)On land they slap and catch: you $(thing)walk slower$()."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "firmafins:oak_flippers",
+      "text": "Four $(thing)lumber$() of one wood, two $(l:crafting/leather_making)leather$(), $(thing)glue$() and a knife, which takes damage. Every wood makes its own pair."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Wear and Repair",
+      "text": "Wear them in the $(thing)boots$() slot, or in the $(thing)feet$() slot of the accessories menu if your world has one.$(br2)Flippers wear down slowly while you swim, and not at all while you stand still. Mend them in a crafting grid with $(thing)lumber$() of any wood; each piece restores a quarter of a new pair."
+    }
+  ],
+  "extra_recipe_mappings": {
+    "firmafins:oak_flippers": 0
+  }
+}

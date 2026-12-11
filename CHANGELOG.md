@@ -1,0 +1,31 @@
+# Firma Fins 1.0.0 (NeoForge 1.21.1)
+
+First release.
+
+## New
+
+- Wooden flippers for every TerraFirmaCraft wood (20 items), ArborFirmaCraft wood (14) and Beneath wood (2): `firmafins:<wood>_flippers`. AFC and Beneath pairs are always registered but only shown in the creative tab, and only craftable, when their mod is loaded (`neoforge:mod_loaded` recipe conditions).
+- Recipe per wood, `tfc:advanced_shaped_crafting`: four lumber of the wood, two leather, one `tfc:glue` and a knife (`#c:tools/knife`, takes 1 damage).
+- Worn in the boots slot or, with Curios 9.x, in a Curios feet slot (`#curios:feet`). Curios 9 has no feet slot of its own, so the mod defines one (`data/firmafins/curios/slots/feet.json`, with its own empty-slot icon) and gives it to players (`data/firmafins/curios/entities/flippers.json`); other mods' `feet.json` files merge with it. Worn in both, only the boots pair counts.
+- Swim speed: transient modifier `firmafins:swim_speed` on `neoforge:swim_speed`, `add_multiplied_base`: `swimSpeedBonus` (default +0.75) in the swimming pose (`Player#isSwimming`, sprinting in water), `wadeSpeedBonus` (default +0.2) when walking along the bottom or paddling. Works in every swimmable fluid except lava, including TFC salt, spring and river water. Measured in game over 3 seconds from a standstill: sprint-swimming 10.7 to 16.2 blocks, walking under water 5.8 to 7.1 blocks.
+- Land penalty: transient modifier `firmafins:land_speed` on `minecraft:movement_speed`, `add_multiplied_total`, default -0.15, only while out of water.
+- Modifiers are set on the server each player tick and only rewritten when the value changes, so steady ticks send no attribute packets.
+- Durability 360. One point of wear every `wearInterval` ticks (default 200) of use: a tick counts while the player swims or moves at least 0.01 blocks through water. No wear standing still in water, on land or in creative. The use counter is kept in memory per player. Breaking empties the slot with the normal break effect (Curios break event for the Curios slot).
+- Repair recipe `firmafins:flipper_repair` (crafting grid): one damaged pair plus one to eight `#firmafins:flipper_repair` items (`#tfc:lumber` by default), each restoring `repairPerLumber` (default 90). The armour material's repair ingredient is the same tag, for packs with an anvil.
+- Worn model: per foot an ankle strap, a sole and a forward blade, on the leg parts of a humanoid model so it follows the wearer's animation. Sole and blade pivot at the foot and swing in line with the leg by the wearer's swim amount, so they trail behind in the swimming pose. One 64 x 32 texture per wood. Same model for the Curios slot through a Curios renderer; it is skipped when the boots slot also has flippers.
+- TFC item size: large, light (`data/firmafins/tfc/item_size/flippers.json`, by `#firmafins:flippers`).
+- Field guide entry "Wooden Flippers" in TFC's Crafting category.
+
+## Config (server, synced)
+
+`swimSpeedBonus` (0.75), `wadeSpeedBonus` (0.2), `landSpeedPenalty` (0.15), `wearInterval` (200), `repairPerLumber` (90), `allowBootsSlot` (true), `allowCuriosSlot` (true).
+
+## Tags
+
+- `#firmafins:flippers`: items that act as flippers on the feet.
+- `#firmafins:flipper_repair`: repair items.
+- `#curios:feet`: all flipper items.
+
+## KubeJS
+
+Optional. `dev.travelboy.firmafins.api.FlipperSpeedEvent` is posted on the NeoForge bus every server tick for each player wearing flippers, with `player`, `stack`, `inWater`, `swimming`, and settable `swimBonus` and `landPenalty`. Listen with `NativeEvents.onEvent`. Recipes, tags and item durability use the normal KubeJS events.
