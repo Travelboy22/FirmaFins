@@ -2,11 +2,12 @@
 
 Usage: python showcase_build.py <out.mcfunction> [x0 y0 z0]
 x0, z0 is the north-west corner of the site and y0 the ground level players stand on.
+The showcase world (a superflat world) uses the default, 0 -50 0. Rebuild in game with /function firmafins_showcase:build.
 """
 import json, sys, pathlib
 
 out = pathlib.Path(sys.argv[1])
-X0, Y0, Z0 = (int(v) for v in sys.argv[2:5]) if len(sys.argv) >= 5 else (0, 70, 0)
+X0, Y0, Z0 = (int(v) for v in sys.argv[2:5]) if len(sys.argv) >= 5 else (0, -50, 0)
 
 FRESH = "minecraft:water"
 SALT = "tfc:fluid/salt_water"
