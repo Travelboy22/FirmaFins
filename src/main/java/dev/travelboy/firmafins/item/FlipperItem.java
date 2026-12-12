@@ -70,6 +70,7 @@ public class FlipperItem extends ArmorItem {
         int land = (int) Math.round(FFConfig.get(FFConfig.LAND_SPEED_PENALTY) * 100);
         if (swim > 0) tooltip.add(Component.translatable("tooltip.firmafins.swim", swim).withStyle(ChatFormatting.BLUE));
         if (wade > 0) tooltip.add(Component.translatable("tooltip.firmafins.wade", wade).withStyle(ChatFormatting.BLUE));
+        if (FFConfig.get(FFConfig.IGNORE_RIVER_CURRENT)) tooltip.add(Component.translatable("tooltip.firmafins.river").withStyle(ChatFormatting.BLUE));
         if (land > 0) tooltip.add(Component.translatable("tooltip.firmafins.land", land).withStyle(ChatFormatting.RED));
         boolean boots = FFConfig.get(FFConfig.ALLOW_BOOTS_SLOT);
         boolean curios = FFConfig.get(FFConfig.ALLOW_CURIOS_SLOT) && ModList.get().isLoaded("curios");

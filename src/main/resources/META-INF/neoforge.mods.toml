@@ -11,6 +11,9 @@ authors="Travelboy22"
 logoFile="firmafins_logo.png"
 description='''Wooden swim fins for TerraFirmaCraft. Carve a pair from the lumber of any wood, bind them with leather and glue, and swim faster through lakes, rivers and the sea. They are clumsy on land, so take them off before you walk. Worn in the boots slot or a Curios feet slot.'''
 
+[[mixins]]
+config="firmafins.mixins.json"
+
 [[dependencies.firmafins]]
 modId="neoforge"
 type="required"

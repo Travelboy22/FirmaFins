@@ -124,6 +124,35 @@ public class FlipperGameTests {
         h.succeed();
     }
 
+    /** A TFC river current pushes a player without flippers, and not one wearing them. */
+    @GameTest(template = T)
+    public static void riverCurrentIgnored(GameTestHelper h) {
+        Block river = block("tfc:fluid/river_water");
+        net.minecraft.world.level.block.state.BlockState flowing = river.defaultBlockState();
+        for (net.minecraft.world.level.block.state.properties.Property<?> prop : flowing.getProperties()) {
+            if (prop.getName().equals("flow")) flowing = withValue(flowing, prop, "s");
+        }
+        pool(h, river, 4, 4, 4);
+        for (int x = 4; x < 8; x++) for (int y = 2; y <= 4; y++) for (int z = 4; z < 8; z++) h.setBlock(x, y, z, flowing);
+
+        Player bare = playerAt(h, 6.5, 2.2, 6.5);
+        bare.setDeltaMovement(Vec3.ZERO);
+        bare.baseTick();
+        check(h, bare.getDeltaMovement().horizontalDistanceSqr() > 1e-8, "river current does not push a player without flippers");
+
+        Player finned = playerAt(h, 6.5, 2.2, 6.5);
+        finned.setItemSlot(EquipmentSlot.FEET, oak());
+        finned.setDeltaMovement(Vec3.ZERO);
+        finned.baseTick();
+        near(h, finned.getDeltaMovement().horizontalDistanceSqr(), 0, "river push on a player wearing flippers");
+        h.succeed();
+    }
+
+    private static <T extends Comparable<T>> net.minecraft.world.level.block.state.BlockState withValue(
+            net.minecraft.world.level.block.state.BlockState state, net.minecraft.world.level.block.state.properties.Property<T> prop, String name) {
+        return prop.getValue(name).map(v -> state.setValue(prop, v)).orElse(state);
+    }
+
     /** On land: the walking penalty applies. Taking the flippers off removes both modifiers. */
     @GameTest(template = T)
     public static void landPenaltyAndRemoval(GameTestHelper h) {

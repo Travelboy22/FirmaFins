@@ -168,6 +168,7 @@ def main():
         "itemGroup.firmafins": "Firma Fins",
         "tooltip.firmafins.swim": "Swimming +%s%%",
         "tooltip.firmafins.wade": "Walking or paddling in water +%s%%",
+        "tooltip.firmafins.river": "River currents do not push you",
         "tooltip.firmafins.land": "Walking on land -%s%%",
         "tooltip.firmafins.worn.boots": "Worn in the boots slot",
         "tooltip.firmafins.worn.curios": "Worn in the feet slot",

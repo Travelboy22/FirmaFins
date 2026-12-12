@@ -1,3 +1,15 @@
+# Firma Fins 1.0.1 (NeoForge 1.21.1)
+
+## New
+
+- TFC river currents no longer push a player wearing flippers. A mixin on `Player` overrides NeoForge's `isPushedByFluid(FluidType)` and returns false while flippers are worn (boots or Curios slot) and the player touches `tfc:river_water`. Pushing of the local player runs on the client, so the check runs on both sides. Other flowing water still pushes as normal.
+- Config `ignoreRiverCurrent` (default true). Tooltip line "River currents do not push you" while it is on.
+- GameTest `riverCurrentIgnored`: a flowing river pushes a mock player without flippers and not one wearing them.
+
+## Fixes
+
+- Showcase world: signs with fewer than four lines loaded blank. The build script now pads every sign to four lines.
+
 # Firma Fins 1.0.0 (NeoForge 1.21.1)
 
 First release.
@@ -18,7 +30,7 @@ First release.
 
 ## Config (server, synced)
 
-`swimSpeedBonus` (0.75), `wadeSpeedBonus` (0.2), `landSpeedPenalty` (0.15), `wearInterval` (200), `repairPerLumber` (90), `allowBootsSlot` (true), `allowCuriosSlot` (true).
+`swimSpeedBonus` (0.75), `wadeSpeedBonus` (0.2), `landSpeedPenalty` (0.15), `wearInterval` (200), `repairPerLumber` (90), `allowBootsSlot` (true), `allowCuriosSlot` (true). From 1.0.1: `ignoreRiverCurrent` (true).
 
 ## Tags
 

@@ -6,6 +6,7 @@ import java.util.WeakHashMap;
 
 import org.jetbrains.annotations.Nullable;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -15,11 +16,15 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.util.Mth;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+
+import net.dries007.tfc.common.fluids.TFCFluids;
 
 import dev.travelboy.firmafins.FFConfig;
 import dev.travelboy.firmafins.FFTags;
@@ -88,6 +93,25 @@ public final class FlipperLogic {
     public static boolean inSwimmableFluid(Player player) {
         return player.isInWater() || player.isInFluidType((type, height) ->
             type != NeoForgeMod.LAVA_TYPE.value() && type != NeoForgeMod.EMPTY_TYPE.value() && player.canSwimInFluidType(type));
+    }
+
+    /**
+     * True when this player wears flippers and touches TFC river water, so river currents should not push them.
+     * Called from {@code PlayerMixin} for each fluid block during fluid pushing, on the client for the local player.
+     */
+    public static boolean ignoresRiverCurrent(Player player) {
+        if (!FFConfig.get(FFConfig.IGNORE_RIVER_CURRENT) || !touchesRiverWater(player)) return false;
+        return findWorn(player).isPresent();
+    }
+
+    private static boolean touchesRiverWater(Player player) {
+        AABB box = player.getBoundingBox().deflate(0.001);
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        for (int x = Mth.floor(box.minX); x < Mth.ceil(box.maxX); x++)
+            for (int y = Mth.floor(box.minY); y < Mth.ceil(box.maxY); y++)
+                for (int z = Mth.floor(box.minZ); z < Mth.ceil(box.maxZ); z++)
+                    if (player.level().getFluidState(pos.set(x, y, z)).getType() == TFCFluids.RIVER_WATER.get()) return true;
+        return false;
     }
 
     /** One tick of flipper work for this player: speed modifiers and wear. Public for the GameTests. */

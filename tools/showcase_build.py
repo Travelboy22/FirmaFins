@@ -28,6 +28,7 @@ def snbt_json(text):
     return '"' + j.replace('\\', '\\\\').replace('"', '\\"') + '"'
 
 def sign(x, z, lines, rot=8):
+    lines = (list(lines) + ["", "", "", ""])[:4]  # a sign needs exactly four lines or it loads blank
     msgs = ",".join(snbt_json(t) for t in lines)
     c(f"setblock {P(x, 0, z)} minecraft:oak_sign[rotation={rot}]{{front_text:{{messages:[{msgs}]}}}}")
 
@@ -63,7 +64,7 @@ fill(30, -1, 0, 34, -1, 60, "tfc:rock/smooth/granite")
 
 sign(2, -2, ["Fresh water", "Ctrl + W to", "swim: flippers", "help most"])
 sign(12, -2, ["Salt water", "Flippers work", "in the sea too"])
-sign(22, -2, ["River water", "Swim against", "the current"])
+sign(22, -2, ["River water", "With flippers", "the current", "won't push you"])
 sign(32, -2, ["Dry track", "Flippers are", "clumsy on land"])
 
 # Spawn corner: a chest of flippers for every TFC wood, materials, a workbench and the field guide.
@@ -89,8 +90,8 @@ sign(14, -13, ["Flippers", "One pair for", "every wood"], rot=0)
 sign(18, -13, ["Make and mend", "Worn pair: add", "lumber in a grid"], rot=0)
 sign(20, -13, ["Field guide:", "Crafting,", "Wooden Flippers"], rot=0)
 
-# Water breathing so the lanes can be swum end to end.
-c("effect give @a minecraft:water_breathing infinite 0 true")
+# No water breathing: flippers do not let you breathe, so the lanes show normal drowning.
+c("effect clear @a minecraft:water_breathing")
 c("gamerule doMobSpawning false")
 c("gamerule doWeatherCycle false")
 c("weather clear")
