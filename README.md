@@ -7,6 +7,7 @@ Wooden swim fins for TerraFirmaCraft. Carve a pair of flippers from the lumber o
 - **Flippers for every wood.** One pair per TerraFirmaCraft wood (20), plus the ArborFirmaCraft (14) and Beneath (2) woods when those mods are installed. Each pair is coloured like its wood.
 - **Faster swimming.** 75 percent faster when you really swim (sprint in water, the swimming pose), 20 percent faster walking along the bottom or paddling. Works in any water you can swim in: vanilla water and TFC salt, spring and river water.
 - **Rivers don't push you.** TFC river currents don't push you while you wear flippers, so you can float or swim across a river where you want to go.
+- **Slap and clack.** Walking in flippers slaps on soft ground (dirt, grass, sand, gravel) and clacks on hard ground (stone, wood floors), on top of the normal footsteps. Subtitles "Flippers slap" and "Flippers clack".
 - **Slower walking.** 15 percent slower while worn out of the water.
 - **Two ways to wear them.** In the boots armour slot, or in a Curios feet slot when Curios is installed. Worn in both, they count once.
 - **Worn on the body.** A wooden blade reaches forward from each foot, strapped on at the ankle, and moves with your legs. When you swim the blades swing back in line with your legs, like pointed toes.
@@ -56,6 +57,7 @@ All pairs have 360 durability and no armour value. At the default wear rate (one
 | `flippers.wearInterval` | 200 | 0 to 72000 | Ticks of use (swimming, or moving through water) per point of durability lost. 0 means no wear. |
 | `flippers.repairPerLumber` | 90 | 1 to 10000 | Durability one lumber restores in the repair recipe. |
 | `flippers.ignoreRiverCurrent` | true | | TFC river currents do not push a player wearing flippers. |
+| `flippers.stepSounds` | true | | Slap and clack footsteps while walking in flippers. |
 | `flippers.allowBootsSlot` | true | | Flippers work (and can be put) in the boots slot. |
 | `flippers.allowCuriosSlot` | true | | Flippers work in a Curios feet slot. |
 

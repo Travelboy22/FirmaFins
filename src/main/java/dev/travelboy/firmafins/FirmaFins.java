@@ -14,6 +14,7 @@ import dev.travelboy.firmafins.registry.FFArmorMaterials;
 import dev.travelboy.firmafins.registry.FFCreativeTab;
 import dev.travelboy.firmafins.registry.FFItems;
 import dev.travelboy.firmafins.registry.FFRecipes;
+import dev.travelboy.firmafins.registry.FFSounds;
 
 /**
  * Firma Fins: wooden swim fins for TerraFirmaCraft.
@@ -32,6 +33,7 @@ public class FirmaFins {
         FFArmorMaterials.MATERIALS.register(modBus);
         FFItems.ITEMS.register(modBus);
         FFRecipes.SERIALIZERS.register(modBus);
+        FFSounds.SOUNDS.register(modBus);
         FFCreativeTab.TABS.register(modBus);
 
         container.registerConfig(ModConfig.Type.SERVER, FFConfig.SERVER_SPEC);

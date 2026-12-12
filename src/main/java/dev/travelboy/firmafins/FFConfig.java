@@ -15,6 +15,7 @@ public final class FFConfig {
     public static final ModConfigSpec.IntValue WEAR_INTERVAL;
     public static final ModConfigSpec.IntValue REPAIR_PER_LUMBER;
     public static final ModConfigSpec.BooleanValue IGNORE_RIVER_CURRENT;
+    public static final ModConfigSpec.BooleanValue STEP_SOUNDS;
     public static final ModConfigSpec.BooleanValue ALLOW_BOOTS_SLOT;
     public static final ModConfigSpec.BooleanValue ALLOW_CURIOS_SLOT;
 
@@ -34,6 +35,8 @@ public final class FFConfig {
             .defineInRange("repairPerLumber", 90, 1, 10000);
         IGNORE_RIVER_CURRENT = b.comment("TFC river currents do not push a player wearing flippers. Default true.")
             .define("ignoreRiverCurrent", true);
+        STEP_SOUNDS = b.comment("Walking in flippers slaps on soft ground (dirt, grass, sand, gravel: shovel blocks) and clacks on hard ground (stone and wood: pickaxe and axe blocks). Default true.")
+            .define("stepSounds", true);
         ALLOW_BOOTS_SLOT = b.comment("Flippers work in the boots armour slot. Default true.")
             .define("allowBootsSlot", true);
         ALLOW_CURIOS_SLOT = b.comment("Flippers work in a Curios feet slot, when Curios is installed. Worn in both, they count once. Default true.")

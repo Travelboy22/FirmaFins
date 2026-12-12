@@ -1,3 +1,11 @@
+# Firma Fins 1.1.0 (NeoForge 1.21.1)
+
+## New
+
+- Flipper footsteps: walking in flippers plays a slap on soft ground and a clack on hard ground, after the block's own step sound. Soft is anything in `#minecraft:mineable/shovel` (dirt, grass, sand, gravel, snow); hard is `#minecraft:mineable/pickaxe` or `#minecraft:mineable/axe` (stone, wood). Other blocks, water, sneaking and spectators get no extra sound. Hooked at the end of `Player#playStepSound` (the existing `PlayerMixin`), so it plays for the walker and is sent to other players like a normal step.
+- Sound events `firmafins:step.slap` and `firmafins:step.clack`, three variants each, original sounds synthesised by `tools/gen_sounds.py`. Subtitles "Flippers slap" and "Flippers clack". Players sound category.
+- Config `stepSounds` (default true).
+
 # Firma Fins 1.0.1 (NeoForge 1.21.1)
 
 ## New

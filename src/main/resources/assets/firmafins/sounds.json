@@ -1,0 +1,10 @@
+{
+  "step.slap": {
+    "subtitle": "subtitles.firmafins.step.slap",
+    "sounds": ["firmafins:slap1", "firmafins:slap2", "firmafins:slap3"]
+  },
+  "step.clack": {
+    "subtitle": "subtitles.firmafins.step.clack",
+    "sounds": ["firmafins:clack1", "firmafins:clack2", "firmafins:clack3"]
+  }
+}

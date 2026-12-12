@@ -8,6 +8,9 @@ import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -31,6 +34,7 @@ import dev.travelboy.firmafins.FFTags;
 import dev.travelboy.firmafins.FirmaFins;
 import dev.travelboy.firmafins.api.FlipperSpeedEvent;
 import dev.travelboy.firmafins.compat.CuriosCompat;
+import dev.travelboy.firmafins.registry.FFSounds;
 
 /**
  * What flippers do, run once per player tick on the server.
@@ -102,6 +106,21 @@ public final class FlipperLogic {
     public static boolean ignoresRiverCurrent(Player player) {
         if (!FFConfig.get(FFConfig.IGNORE_RIVER_CURRENT) || !touchesRiverWater(player)) return false;
         return findWorn(player).isPresent();
+    }
+
+    /**
+     * The extra footstep of a flipper wearer on land, called after the block's own step sound (both sides, like the
+     * vanilla step: the server sends it to others, the client plays it for the walker). Soft ground, the blocks a
+     * shovel mines (dirt, grass, sand, gravel, snow), slaps; hard ground, pickaxe and axe blocks (stone, wood), clacks.
+     */
+    public static void playFlipperStep(Player player, BlockPos pos, BlockState state) {
+        if (!FFConfig.get(FFConfig.STEP_SOUNDS) || player.isInWater() || player.isSpectator() || player.isCrouching()) return;
+        SoundEvent sound;
+        if (state.is(BlockTags.MINEABLE_WITH_SHOVEL)) sound = FFSounds.STEP_SLAP.get();
+        else if (state.is(BlockTags.MINEABLE_WITH_PICKAXE) || state.is(BlockTags.MINEABLE_WITH_AXE)) sound = FFSounds.STEP_CLACK.get();
+        else return;
+        if (findWorn(player).isEmpty()) return;
+        player.playSound(sound, 0.45F, 0.9F + player.getRandom().nextFloat() * 0.2F);
     }
 
     private static boolean touchesRiverWater(Player player) {
