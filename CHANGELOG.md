@@ -1,3 +1,10 @@
+# Firma Fins 1.1.1 (NeoForge 1.21.1)
+
+## Changed
+
+- New footstep sounds. Hard ground (stone, tiles, wood) now gets a wet slap; soft ground (dirt, grass, sand, gravel) a soft, low flap. The 1.1.0 sounds were built from ringing tones and gentle filters and came out bright and jingly. The new ones are filtered noise only, with 24 dB per octave filters, so nothing rings or hisses.
+- Sound event `firmafins:step.clack` is replaced by `firmafins:step.flap`; `firmafins:step.slap` now belongs to hard ground. Subtitles "Flippers slap" and "Flippers flap".
+
 # Firma Fins 1.1.0 (NeoForge 1.21.1)
 
 ## New

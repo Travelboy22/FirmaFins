@@ -169,7 +169,7 @@ def main():
         "tooltip.firmafins.swim": "Swimming +%s%%",
         "tooltip.firmafins.wade": "Walking or paddling in water +%s%%",
         "subtitles.firmafins.step.slap": "Flippers slap",
-        "subtitles.firmafins.step.clack": "Flippers clack",
+        "subtitles.firmafins.step.flap": "Flippers flap",
         "tooltip.firmafins.river": "River currents do not push you",
         "tooltip.firmafins.land": "Walking on land -%s%%",
         "tooltip.firmafins.worn.boots": "Worn in the boots slot",

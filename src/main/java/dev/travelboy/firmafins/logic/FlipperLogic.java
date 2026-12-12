@@ -110,14 +110,15 @@ public final class FlipperLogic {
 
     /**
      * The extra footstep of a flipper wearer on land, called after the block's own step sound (both sides, like the
-     * vanilla step: the server sends it to others, the client plays it for the walker). Soft ground, the blocks a
-     * shovel mines (dirt, grass, sand, gravel, snow), slaps; hard ground, pickaxe and axe blocks (stone, wood), clacks.
+     * vanilla step: the server sends it to others, the client plays it for the walker). Hard ground, pickaxe and axe
+     * blocks (stone, tiles, wood), gets a wet slap; soft ground, the blocks a shovel mines (dirt, grass, sand, gravel,
+     * snow), a soft flap.
      */
     public static void playFlipperStep(Player player, BlockPos pos, BlockState state) {
         if (!FFConfig.get(FFConfig.STEP_SOUNDS) || player.isInWater() || player.isSpectator() || player.isCrouching()) return;
         SoundEvent sound;
-        if (state.is(BlockTags.MINEABLE_WITH_SHOVEL)) sound = FFSounds.STEP_SLAP.get();
-        else if (state.is(BlockTags.MINEABLE_WITH_PICKAXE) || state.is(BlockTags.MINEABLE_WITH_AXE)) sound = FFSounds.STEP_CLACK.get();
+        if (state.is(BlockTags.MINEABLE_WITH_SHOVEL)) sound = FFSounds.STEP_FLAP.get();
+        else if (state.is(BlockTags.MINEABLE_WITH_PICKAXE) || state.is(BlockTags.MINEABLE_WITH_AXE)) sound = FFSounds.STEP_SLAP.get();
         else return;
         if (findWorn(player).isEmpty()) return;
         player.playSound(sound, 0.45F, 0.9F + player.getRandom().nextFloat() * 0.2F);

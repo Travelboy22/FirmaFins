@@ -1,8 +1,9 @@
-"""Synthesises the flipper footstep sounds (original, generated from noise and damped tones).
+"""Synthesises the flipper footstep sounds (original, generated from filtered noise; no tones, so nothing rings).
 
 Usage: python gen_sounds.py <assets/firmafins/sounds dir>
-Needs numpy and soundfile (OGG Vorbis). Writes slap1..3.ogg (flippers on soft ground)
-and clack1..3.ogg (flippers on hard ground). Seeded, so reruns give the same files.
+Needs numpy and soundfile (OGG Vorbis). Seeded, so reruns give the same files.
+  slap1..3.ogg  a wet slap: a flat rubber blade hitting stone, tiles or planks
+  flap1..3.ogg  a soft flap: the blade flopping onto dirt, grass or sand
 """
 import pathlib, sys
 import numpy as np
@@ -14,7 +15,7 @@ out.mkdir(parents=True, exist_ok=True)
 rng = np.random.default_rng(22)
 
 
-def lowpass(x, cutoff):
+def _onepole(x, cutoff):
     a = np.exp(-2 * np.pi * cutoff / SR)
     y = np.empty_like(x)
     acc = 0.0
@@ -24,47 +25,74 @@ def lowpass(x, cutoff):
     return y
 
 
+def lowpass(x, cutoff, order=4):
+    """Steep low-pass (four one-pole stages, 24 dB per octave), so no hiss is left above the cutoff."""
+    for _ in range(order):
+        x = _onepole(x, cutoff)
+    return x
+
+
 def highpass(x, cutoff):
-    return x - lowpass(x, cutoff)
+    return x - _onepole(x, cutoff)
 
 
-def finish(x, peak=0.8):
-    fade = np.linspace(1, 0, min(len(x), int(0.01 * SR)))
+def band(x, lo, hi):
+    return lowpass(highpass(x, lo), hi)
+
+
+def env(t, attack, decay):
+    return np.minimum(t / attack, 1) * np.exp(-t / decay)
+
+
+def place(buf, sig, at):
+    i = int(at * SR)
+    n = min(len(sig), len(buf) - i)
+    buf[i:i + n] += sig[:n]
+
+
+def finish(x, peak):
+    fade = np.linspace(1, 0, int(0.015 * SR))
     x[-len(fade):] *= fade
     return (x / np.max(np.abs(x)) * peak).astype(np.float32)
 
 
-def slap(seed_shift):
-    """A flat, wet slap: a burst of filtered noise with a soft low thump under it."""
-    n = int(0.22 * SR)
+def noise(seconds):
+    return rng.standard_normal(int(seconds * SR))
+
+
+def slap(v):
+    """Wet slap: one broad smack of mid noise, a short body thud, then a little squelch of tiny wet pops."""
+    n = int(0.25 * SR)
     t = np.arange(n) / SR
-    noise = rng.standard_normal(n)
-    body = lowpass(highpass(noise, 300), 1800 + 300 * seed_shift)
-    env = np.minimum(t / 0.002, 1) * np.exp(-t / (0.035 + 0.006 * seed_shift))
-    thump = np.sin(2 * np.pi * (120 + 15 * seed_shift) * t) * np.exp(-t / 0.03)
-    # a faint second flap as the blade tip lands a moment later
-    d = int((0.028 + 0.004 * seed_shift) * SR)
-    flap = np.zeros(n)
-    flap[d:] = body[: n - d] * 0.35 * np.exp(-t[: n - d] / 0.02)
-    return finish(body * env + 0.6 * thump + flap, 0.7)
+    smack = band(noise(0.25), 500, 6000 + 500 * v) * env(t, 0.0008, 0.018 + 0.003 * v)
+    thud = lowpass(noise(0.25), 450) * env(t, 0.001, 0.025) * 3.0
+    x = smack + thud
+    # wet tail: a few short, quiet, soft noise pops as water squeezes out from under the blade
+    for k in range(4 + v):
+        at = 0.02 + rng.uniform(0, 0.09)
+        d = rng.uniform(0.003, 0.008)
+        m = int(0.03 * SR)
+        tt = np.arange(m) / SR
+        pop = band(noise(0.03), 900, 5000) * env(tt, 0.0005, d) * rng.uniform(0.12, 0.25)
+        place(x, pop, at)
+    return finish(x, 0.75)
 
 
-def clack(seed_shift):
-    """A hollow wooden clack: two short damped knocks with a sharp click on top."""
-    n = int(0.18 * SR)
+def flap(v):
+    """Soft flap: a dull, low whump of the blade on soft ground, then the tip flopping down a moment later."""
+    n = int(0.28 * SR)
     t = np.arange(n) / SR
-    base = 820 + 90 * seed_shift
-    knock = sum(amp * np.sin(2 * np.pi * base * mul * t) for mul, amp in ((1, 1.0), (2.7, 0.45), (5.1, 0.2)))
-    knock *= np.exp(-t / 0.018)
-    click = highpass(rng.standard_normal(n), 2500) * np.exp(-t / 0.002)
-    one = knock + 0.5 * click
-    d = int((0.045 + 0.006 * seed_shift) * SR)  # heel then blade tip
-    two = np.zeros(n)
-    two[d:] = one[: n - d] * 0.55
-    return finish(one + two, 0.75)
+    whump = band(noise(0.28), 120, 1400 + 150 * v) * env(t, 0.004, 0.04 + 0.006 * v)
+    thump = lowpass(noise(0.28), 300) * env(t, 0.003, 0.05) * 2.0
+    x = whump + thump
+    tip = band(noise(0.15), 200, 2000) * env(np.arange(int(0.15 * SR)) / SR, 0.003, 0.03) * 0.55
+    place(x, tip, 0.055 + 0.01 * v)
+    return finish(x, 0.6)
 
 
+for old in list(out.glob("*.ogg")):
+    old.unlink()
 for i in range(3):
     sf.write(out / f"slap{i + 1}.ogg", slap(i), SR, format="OGG", subtype="VORBIS")
-    sf.write(out / f"clack{i + 1}.ogg", clack(i), SR, format="OGG", subtype="VORBIS")
+    sf.write(out / f"flap{i + 1}.ogg", flap(i), SR, format="OGG", subtype="VORBIS")
 print("wrote", sorted(p.name for p in out.glob("*.ogg")))

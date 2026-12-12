@@ -21,7 +21,7 @@ import dev.travelboy.firmafins.logic.FlipperLogic;
  *   <li>TFC river currents do not push them. Overrides NeoForge's per-fluid push check, which
  *       {@code Entity.updateFluidHeightAndDoFluidPushing} asks for every fluid block the player touches. Pushing of
  *       the local player runs on the client, so this is read on both sides.</li>
- *   <li>Each footstep on land also slaps (soft ground) or clacks (hard ground), after the block's own step sound.</li>
+ *   <li>Each footstep on land also slaps wetly (hard ground) or flaps (soft ground), after the block's own step sound.</li>
  * </ul>
  */
 @Mixin(Player.class)
