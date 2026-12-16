@@ -43,6 +43,10 @@ The AFC and Beneath items always exist, so a world keeps them if the mod is remo
 
 All pairs have 360 durability and no armour value. At the default wear rate (one point per 10 seconds of swimming) a pair lasts about an hour of swimming.
 
+## Recipe viewers
+
+With EMI or JEI installed, each pair shows a worked repair example in the crafting category and an info page on wear and repair.
+
 ## For modpack makers
 
 ### Config

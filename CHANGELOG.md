@@ -1,3 +1,9 @@
+# Firma Fins 1.1.2 (NeoForge 1.21.1)
+
+## New
+
+- EMI and JEI support (both optional). The repair recipe `firmafins:flipper_repair` is a special recipe the viewers cannot list, so each pair gets a worked crafting example (worn flippers plus two lumber gives the mended pair, using the live `repairPerLumber` value) and an info page on wear and repair. Pairs of woods whose mod is missing (AFC, Beneath) are left out. The JEI plugin registers nothing when EMI is installed, so EMI does not show everything twice through JEMI.
+
 # Firma Fins 1.1.1 (NeoForge 1.21.1)
 
 ## Changed
